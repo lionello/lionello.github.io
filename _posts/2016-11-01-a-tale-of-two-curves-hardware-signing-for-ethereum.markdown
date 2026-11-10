@@ -6,6 +6,10 @@ categories: update
 ---
 
 #### Hardware Signing for Ethereum
+
+> This 2016 article on verifying secp256r1 signatures on the EVM became background reading for [EIP-7212](https://eips.ethereum.org/EIPS/eip-7212). For more recent context, listen to the [Web3 Galaxy Brain podcast episode on EIP-7212](https://web3galaxybrain.com/episode/EIP-7212-with-Ulas-Erdogan-Jerome-de-Tychey-and-Lionello-Lunesu) with Ulaş Erdoğan, Jérôme de Tychey, and Lionello Lunesu.
+{: .prompt-tip }
+
 All popular blockchains, starting with Bitcoin through Ethereum all the way up to Zcash, use the Elliptic Curve Digital Signature Algorithm (ECDSA) for cryptographically signing transactions.
 
 Software implementations of ECDSA may be susceptible to side-channel attacks that leak
@@ -364,24 +368,24 @@ We welcome comments at the Wcurve GIST page[^12], by e-mail at lionello &lt;AT&g
 
 [^2]: Both the Key Derivation Function and the hardware signing algorithm rely on random numbers. This is another functionality that needs to be provided by hardware. <https://en.wikipedia.org/wiki/Hardware_random_number_generator>
 
-[^3]: Atmel ECC-based devices <http://www.atmel.com/products/security-ics/cryptoauthentication/ecc-256.aspx>
+[^3]: Atmel ECC-based devices (archived, Atmel's product pages no longer exist after its acquisition by Microchip) <https://web.archive.org/web/20171207184234/http://www.atmel.com/products/security-ics/cryptoauthentication/ecc-256.aspx>
 
-[^4]: Infineon Security controllers <http://www.infineon.com/cms/en/product/security-and-smart-card-solutions/security-controllers/channel.html?channel=5546d462503812bb015066c2d223173d>
+[^4]: Infineon Security controllers <https://www.infineon.com/products/security-smart-card-solutions/security-controllers>
 
-[^5]: NXP Secure authentication microcontroller <http://www.nxp.com/products/identification-and-security/secure-authentication-and-anti-counterfeit-technology:MC_71548>
+[^5]: NXP Secure authentication microcontroller (archived, original product page no longer exists) <https://web.archive.org/web/20170812071833/http://www.nxp.com/products/identification-and-security/secure-authentication-and-anti-counterfeit-technology:MC_71548>
 
 [^6]: Think of it as if you were to pick the constants for a pseudo random number generator which uses a formula like _Xn+1 = a&sdot;Xn + c_ where _Xn+1_ is the next random number calculated from the previous random number _Xn_. You'd want values of _a_ and _c_ that would return all possible values for the domain of _X_. <https://en.wikipedia.org/wiki/Linear_congruential_generator>
 
-[^7]: From SEC 2: Recommended Elliptic Curve Domain Parameters <http://www.secg.org/SEC2-Ver-1.0.pdf>
+[^7]: From SEC 2: Recommended Elliptic Curve Domain Parameters <https://www.secg.org/SEC2-Ver-1.0.pdf>
 
-[^8]: Ars Technica, NSA could put undetectable "trapdoors" in millions of crypto keys "Primes with certain properties allow for easier computation of discrete logarithms" <http://arstechnica.com/security/2016/10/how-the-nsa-could-put-undetectable-trapdoors-in-millions-of-crypto-keys/>
+[^8]: Ars Technica, NSA could put undetectable "trapdoors" in millions of crypto keys "Primes with certain properties allow for easier computation of discrete logarithms" <https://arstechnica.com/information-technology/2016/10/how-the-nsa-could-put-undetectable-trapdoors-in-millions-of-crypto-keys/>
 
-[^9]: One Bit Flips, One Cloud Flops: Cross-VM Row Hammer Attacks and Privilege Escalation <https://www.usenix.org/system/files/conference/usenixsecurity16/sec16_paper_xiao.pdf>
+[^9]: One Bit Flips, One Cloud Flops: Cross-VM Row Hammer Attacks and Privilege Escalation (archived, original PDF link no longer resolves) <https://web.archive.org/web/20170317141859/https://www.usenix.org/system/files/conference/usenixsecurity16/sec16_paper_xiao.pdf>
 
 [^10]: Vitalik's ECC Serpent code <https://github.com/ethereum/serpent/tree/master/examples/ecc>
 
 [^11]: Original Python wcurve project page <http://seb.dbzteam.org/wcurve/>
 
-[^12]: `wcurve.se` in GIST <https://gist.github.com/lionello/1e466265b802a704b58d6fdcccc42e8e> *Superseded by ECMath.sol:* <https://gist.github.com/lionello/db147b49042c3eabdae66ad4be6f096d>
+[^12]: `wcurve.se` in GIST (no longer available; the gist has since been deleted) *Superseded by ECMath.sol:* <https://gist.github.com/lionello/db147b49042c3eabdae66ad4be6f096d>
 
-[^13]: Miscellaneous Ethereum built-ins <http://solidity.readthedocs.io/en/develop/miscellaneous.html>
+[^13]: Miscellaneous Ethereum built-ins (archived, removed from current Solidity docs) <https://web.archive.org/web/20180102224211/http://solidity.readthedocs.io/en/develop/miscellaneous.html>

@@ -1,0 +1,37 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+// Tooltip for byte-level annotations in hex dumps, e.g. the signed
+// Bitcoin/Ethereum transaction breakdowns in the "Tale of Two Curves" post.
+.tt span {
+  visibility: hidden;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  padding: 0px 4px;
+  margin: 20px;
+  position: absolute;
+  z-index: 1;
+}
+
+.tt:hover {
+  background-color: yellow;
+
+  span {
+    visibility: visible;
+  }
+}
