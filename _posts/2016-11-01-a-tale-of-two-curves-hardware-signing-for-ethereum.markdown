@@ -196,6 +196,9 @@ hardware backed key store and iOS's Secure Enclave. The question why these
 hardware solutions are using this particular curve and not the other popular
 one is a source of many conspiracy theories.[^8]
 
+> **Update (2026):** Anthropic [traced the origin of the P-256 seed](https://www.anthropic.com/research/ecdsa-curve-origins) used to derive the coefficient _b_ to a timestamp-seeded pseudorandom number generator. Some details, including why this particular candidate was selected, remain unknown.
+{: .prompt-info }
+
 ~~~
 p = 0xFFFFFFFF 00000001 00000000 00000000 00000000 FFFFFFFF FFFFFFFF FFFFFFFF
 a = -3
