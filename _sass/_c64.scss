@@ -1,0 +1,21 @@
+// VIC-II colors 6 and 14 from the Pepto PAL palette used by VICE.
+// https://github.com/VICE-Team/svn-mirror/blob/main/vice/data/C64/pepto-pal.vpl
+$screen: #352879;
+$border: #6c5eb5;
+
+// Brighter blue text preserves contrast against the PAL screen colors.
+$text: #e6e1ff;
+$muted: #c2baff;
+$highlight: #b8adff;
+$inset: #2d2166;
+$hover: #45378b;
+
+$pixel-font: "C64 Pro Mono", monospace;
+
+// Unmodified webfont from Style's C64 TrueType v1.2.1 package.
+@font-face {
+  font-family: "C64 Pro Mono";
+  src: url("../fonts/C64_Pro_Mono-STYLE.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}

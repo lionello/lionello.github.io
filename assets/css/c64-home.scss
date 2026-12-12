@@ -1,17 +1,17 @@
 ---
 ---
 
-@use 'c64-font';
+@use 'c64';
 
 .c64-home {
-  --pixel: "Pixelify Sans", monospace;
+  --pixel: #{c64.$pixel-font};
   --mono: ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace;
   --ink: #29263b;
-  --screen: #282561;
-  --screen-edge: #7773bb;
-  --white: #f6f1ff;
-  --lavender: #d1ccf8;
-  --accent: #f9db9a;
+  --screen: #{c64.$screen};
+  --screen-edge: #{c64.$border};
+  --white: #{c64.$text};
+  --lavender: #{c64.$muted};
+  --accent: #{c64.$highlight};
   margin: 0;
   background: #e8dfcc;
   color: var(--ink);
@@ -51,12 +51,13 @@
   display: inline-flex;
   align-items: center;
   gap: .8rem;
-  font: 700 1.65rem/1 var(--pixel);
+  font: 400 clamp(1rem, 4.8vw, 1.25rem)/1.2 var(--pixel);
   text-decoration: none;
 }
 
 .c64-stripes {
   display: inline-block;
+  flex: none;
   width: 2.25rem;
   height: .875rem;
   transform: skewX(-19deg);
@@ -94,10 +95,10 @@
 }
 
 .c64-boot { display: grid; gap: 1rem; }
-.c64-boot .c64-boot-line { color: var(--lavender); font: 400 clamp(.85rem, 2vw, 1.125rem)/1.3 var(--pixel); }
-.c64-boot h1 { font: 700 clamp(2.8rem, 7vw, 6.15rem)/.95 var(--pixel); letter-spacing: -.045em; }
+.c64-boot .c64-boot-line { color: var(--accent); font: 400 clamp(.75rem, 1.5vw, 1rem)/1.4 var(--pixel); }
+.c64-boot h1 { font: 400 clamp(1.25rem, 6vw, 4rem)/1.1 var(--pixel); }
 .c64-tagline { max-width: 36ch; color: var(--lavender); font-size: clamp(1rem, 2vw, 1.25rem); }
-.c64-ready { color: var(--accent); font: 400 1.3rem/1 var(--pixel); }
+.c64-ready { color: var(--accent); font: 400 1.125rem/1.2 var(--pixel); }
 
 .c64-cursor {
   display: inline-block;
@@ -110,7 +111,7 @@
 
 .c64-feature {
   border: 1px solid var(--screen-edge);
-  background: #211e50;
+  background: c64.$inset;
   text-decoration: none;
 }
 
@@ -145,7 +146,7 @@
   border-bottom: 1px solid var(--screen-edge);
 }
 
-.c64-directory-bar h1, .c64-directory-bar h2 { font: 500 clamp(1.65rem, 4vw, 2.2rem)/1 var(--pixel); }
+.c64-directory-bar h1, .c64-directory-bar h2 { font: 400 clamp(1rem, 3.2vw, 1.5rem)/1.3 var(--pixel); }
 .c64-search { width: min(100%, 14rem); }
 .c64-search label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 
@@ -156,7 +157,7 @@
   padding: .4rem .65rem;
   border: 1px solid var(--screen-edge);
   border-radius: 0;
-  background: #211e50;
+  background: c64.$inset;
   color: var(--white);
   color-scheme: dark;
   font: .875rem var(--mono);
@@ -185,7 +186,7 @@
   padding: .36rem .7rem;
   background: var(--lavender);
   color: var(--screen);
-  font: 600 1.1rem/1.25 var(--pixel);
+  font: 400 clamp(.75rem, 1.6vw, 1rem)/1.4 var(--pixel);
 }
 
 .c64-search-status { color: var(--lavender); }
@@ -204,10 +205,14 @@
   text-decoration: none;
 }
 
-.c64-file-title { overflow-wrap: anywhere; }
+.c64-file-title {
+  overflow-wrap: anywhere;
+  font-family: var(--pixel);
+  font-size: clamp(.75rem, 1.35vw, .9375rem);
+}
 .c64-file-title::before, .c64-file-title::after { content: '"'; }
 .c64-file-slot, .c64-file-type, .c64-files time { color: var(--lavender); font-size: .8rem; }
-.c64-files a:hover { background: #353174; }
+.c64-files a:hover { background: c64.$hover; }
 
 .c64-files a::before {
   position: absolute;

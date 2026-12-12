@@ -12,23 +12,22 @@
 {%- endif -%}
 ';
 
-@use 'c64-font';
+@use 'c64';
 
 #sidebar {
-  --site-title-color: #f6f1ff;
-  --site-subtitle-color: #d1ccf8;
-  --sidebar-bg: #282561;
-  --sidebar-border-color: #7773bb;
-  --sidebar-muted-color: #d1ccf8;
-  --sidebar-active-color: #f9db9a;
-  --sidebar-hover-bg: #353174;
-  --sidebar-btn-bg: #211e50;
-  --sidebar-btn-color: #d1ccf8;
-  --avatar-border-color: #aaa3ec;
+  --site-title-color: #{c64.$text};
+  --site-subtitle-color: #{c64.$muted};
+  --sidebar-bg: #{c64.$screen};
+  --sidebar-border-color: #{c64.$border};
+  --sidebar-muted-color: #{c64.$muted};
+  --sidebar-active-color: #{c64.$highlight};
+  --sidebar-hover-bg: #{c64.$hover};
+  --sidebar-btn-bg: #{c64.$inset};
+  --sidebar-btn-color: #{c64.$muted};
+  --avatar-border-color: #{c64.$highlight};
 
   .site-title {
-    font-family: "Pixelify Sans", monospace;
-    letter-spacing: -.04em;
+    font: 400 1.25rem/1.4 c64.$pixel-font;
   }
 
   .nav-link {
@@ -37,17 +36,16 @@
 }
 
 #topbar-wrapper {
-  border-top: .35rem solid #7773bb;
+  border-top: .35rem solid c64.$border;
 }
 
 #main-wrapper main > article > header > h1 {
-  font-family: "Pixelify Sans", system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -.035em;
+  font: 400 clamp(1.25rem, 3vw, 2rem)/1.4 c64.$pixel-font;
+  overflow-wrap: anywhere;
 }
 
 #sidebar :focus-visible {
-  outline: 2px solid #f9db9a;
+  outline: 2px solid c64.$highlight;
   outline-offset: 2px;
 }
 
