@@ -1,0 +1,106 @@
+---
+layout: compress
+---
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#282561">
+  {% seo %}
+  {% include_cached favicons.html %}
+  {% if site.social.fediverse_handle %}
+    <meta name="fediverse:creator" content="{{ site.social.fediverse_handle }}">
+  {% endif %}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/c64-home.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/c64-search.js' | relative_url }}"></script>
+</head>
+<body class="c64-home">
+  <a class="c64-skip" href="#main">Skip to content</a>
+  <div class="c64-case">
+    <header class="c64-controls">
+      <a href="{{ '/' | relative_url }}" class="c64-brand">
+        <span class="c64-stripes" aria-hidden="true"></span>
+        {{ site.social.name }}
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}"{% if paginator.page == 1 %} aria-current="page"{% endif %}>Home</a>
+        {% for tab in site.tabs %}
+          <a href="{{ tab.url | relative_url }}">{{ tab.title | escape }}</a>
+        {% endfor %}
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </nav>
+    </header>
+    <main id="main" class="c64-screen">
+      {% if paginator.page == 1 %}
+        <div class="c64-hero">
+          <header class="c64-boot">
+            <p class="c64-boot-line">**** COMMODORE 64 BASIC V2 ****</p>
+            <h1>{{ site.title | escape }}</h1>
+            <p class="c64-tagline">{{ site.tagline | escape }}.</p>
+            <p class="c64-ready">READY.<span class="c64-cursor" aria-hidden="true"></span></p>
+          </header>
+
+          {% assign featured = site.posts | where: 'c64_feature', true | first %}
+          {% if featured %}
+            <a class="c64-feature" href="{{ featured.url | relative_url }}">
+              <img src="{{ featured.c64_feature_image | relative_url }}" alt="The C64 blue boot screen on a Samsung Frame TV" width="672" height="348">
+              <span class="c64-feature-copy">
+                <span class="c64-feature-label">FROM THE ARCHIVE</span>
+                <strong>{{ featured.title | escape }}</strong>
+                <span class="c64-arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <section class="c64-directory" aria-labelledby="directory-heading">
+        <header class="c64-directory-bar">
+          {% if paginator.page == 1 %}
+            <h2 id="directory-heading">Post directory</h2>
+          {% else %}
+            <h1 id="directory-heading">Post directory</h1>
+          {% endif %}
+          <div class="c64-search" hidden>
+            <label for="c64-query">Search posts</label>
+            <input id="c64-query" type="search" placeholder="Search posts" autocomplete="off"
+              aria-controls="c64-results" data-index="{{ '/assets/js/data/search.json' | relative_url }}">
+          </div>
+        </header>
+        <p id="c64-search-status" class="c64-search-status" role="status"></p>
+        <ul id="c64-results" class="c64-files" hidden></ul>
+        <ul id="c64-posts" class="c64-files">
+          {% for post in paginator.posts %}
+            {% unless post.hidden %}
+              <li>
+                <a href="{{ post.url | relative_url }}">
+                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+                  <span>{{ post.title | escape }}</span>
+                  <span class="c64-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+        {% if paginator.total_pages > 1 %}
+          <nav id="c64-pagination" class="c64-pagination" aria-label="Post directory pages">
+            {% if paginator.previous_page %}
+              <a href="{{ paginator.previous_page_path | relative_url }}">← Newer</a>
+            {% endif %}
+            <span>Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+            {% if paginator.next_page %}
+              <a href="{{ paginator.next_page_path | relative_url }}">Older →</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      </section>
+    </main>
+    <footer class="c64-footer">
+      <span>© {{ site.time | date: '%Y' }} {{ site.social.name }}</span>
+      <a href="https://creativecommons.org/licenses/by/4.0/">Some rights reserved</a>
+    </footer>
+  </div>
+</body>
+</html>

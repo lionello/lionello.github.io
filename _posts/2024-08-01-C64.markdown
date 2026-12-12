@@ -1,5 +1,7 @@
 ---
 layout: post
+c64_feature: true
+c64_feature_image: /assets/img/c64-feature.webp
 title: How to connect a Commodore 64 in 2024
 date: 2024-08-01 21:21:00.000000000 -07:00
 ---
