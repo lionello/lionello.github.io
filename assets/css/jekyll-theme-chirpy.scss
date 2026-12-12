@@ -12,7 +12,42 @@
 {%- endif -%}
 ';
 
-/* append your custom style below */
+@use 'c64';
+
+#sidebar {
+  --site-title-color: #{c64.$text};
+  --site-subtitle-color: #{c64.$muted};
+  --sidebar-bg: #{c64.$screen};
+  --sidebar-border-color: #{c64.$border};
+  --sidebar-muted-color: #{c64.$muted};
+  --sidebar-active-color: #{c64.$highlight};
+  --sidebar-hover-bg: #{c64.$hover};
+  --sidebar-btn-bg: #{c64.$inset};
+  --sidebar-btn-color: #{c64.$muted};
+  --avatar-border-color: #{c64.$highlight};
+
+  .site-title {
+    font: 400 1.25rem/1.4 c64.$pixel-font;
+  }
+
+  .nav-link {
+    font-family: ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace;
+  }
+}
+
+#topbar-wrapper {
+  border-top: .35rem solid c64.$border;
+}
+
+#main-wrapper main > article > header > h1 {
+  font: 400 clamp(1.25rem, 3vw, 2rem)/1.4 c64.$pixel-font;
+  overflow-wrap: anywhere;
+}
+
+#sidebar :focus-visible {
+  outline: 2px solid c64.$highlight;
+  outline-offset: 2px;
+}
 
 // Tooltip for byte-level annotations in hex dumps, e.g. the signed
 // Bitcoin/Ethereum transaction breakdowns in the "Tale of Two Curves" post.
