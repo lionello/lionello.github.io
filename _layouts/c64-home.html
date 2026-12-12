@@ -57,11 +57,15 @@ layout: compress
       {% endif %}
 
       <section class="c64-directory" aria-labelledby="directory-heading">
+        <div class="c64-disk-command">
+          <p id="c64-load-status" role="status">LOAD "$",8</p>
+          <p aria-hidden="true">LIST</p>
+        </div>
         <header class="c64-directory-bar">
           {% if paginator.page == 1 %}
-            <h2 id="directory-heading">Post directory</h2>
+            <h2 id="directory-heading">Floppy directory</h2>
           {% else %}
-            <h1 id="directory-heading">Post directory</h1>
+            <h1 id="directory-heading">Floppy directory</h1>
           {% endif %}
           <div class="c64-search" hidden>
             <label for="c64-query">Search posts</label>
@@ -69,16 +73,22 @@ layout: compress
               aria-controls="c64-results" data-index="{{ '/assets/js/data/search.json' | relative_url }}">
           </div>
         </header>
+        <div class="c64-disk-label" aria-hidden="true">
+          <span>0 "{{ site.title | upcase | escape }}" 64 2A</span>
+          <span>1541</span>
+        </div>
         <p id="c64-search-status" class="c64-search-status" role="status"></p>
         <ul id="c64-results" class="c64-files" hidden></ul>
         <ul id="c64-posts" class="c64-files">
+          {% assign slot_offset = paginator.page | minus: 1 | times: paginator.per_page %}
           {% for post in paginator.posts %}
             {% unless post.hidden %}
               <li>
                 <a href="{{ post.url | relative_url }}">
+                  <span class="c64-file-slot" aria-hidden="true">{{ slot_offset | plus: forloop.index }}</span>
+                  <span class="c64-file-title">{{ post.title | escape }}</span>
+                  <span class="c64-file-type" aria-hidden="true">SEQ</span>
                   <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-                  <span>{{ post.title | escape }}</span>
-                  <span class="c64-arrow" aria-hidden="true">↗</span>
                 </a>
               </li>
             {% endunless %}

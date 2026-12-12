@@ -163,23 +163,74 @@
 }
 
 .c64-search input::placeholder { color: var(--lavender); opacity: 1; }
+.c64-disk-command {
+  color: var(--lavender);
+  font: 400 1.12rem/1.25 var(--pixel);
+}
+
+.c64-disk-command { margin-bottom: .6rem; }
+.c64-disk-command .is-loading + p { visibility: hidden; }
+
+#c64-load-status {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.c64-disk-label {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  margin: .85rem 0 .3rem;
+  padding: .36rem .7rem;
+  background: var(--lavender);
+  color: var(--screen);
+  font: 600 1.1rem/1.25 var(--pixel);
+}
+
 .c64-search-status { color: var(--lavender); }
 .c64-search-status:not(:empty) { padding: .75rem 0; }
 .c64-files { padding: 0; margin: 0; list-style: none; }
-.c64-files li { border-bottom: 1px solid var(--screen-edge); }
 
 .c64-files a {
   display: grid;
-  grid-template-columns: 11ch minmax(0, 1fr) auto;
+  grid-template-columns: 3ch minmax(0, 1fr) 4ch 10ch;
   align-items: baseline;
-  gap: .9rem;
-  padding: .8rem .25rem;
+  gap: .6rem;
+  min-height: 2.75rem;
+  padding: .55rem .5rem .55rem 1.65rem;
+  position: relative;
+  font: 1rem/1.4 var(--mono);
   text-decoration: none;
 }
 
-.c64-files time { color: var(--lavender); font: .8rem/1.4 var(--mono); }
-.c64-files a:hover, .c64-files a:focus-visible { background: #353174; }
-.c64-files a:hover span:first-of-type { text-decoration: underline; }
+.c64-file-title { overflow-wrap: anywhere; }
+.c64-file-title::before, .c64-file-title::after { content: '"'; }
+.c64-file-slot, .c64-file-type, .c64-files time { color: var(--lavender); font-size: .8rem; }
+.c64-files a:hover { background: #353174; }
+
+.c64-files a::before {
+  position: absolute;
+  left: .5rem;
+  top: .84rem;
+  width: .55rem;
+  height: .91rem;
+  background: var(--accent);
+  content: "";
+  visibility: hidden;
+}
+
+.c64-files:not(:focus-within, .is-loading) li:first-child a::before,
+.c64-files a:focus-visible::before,
+.c64-files a.is-loading::before { visibility: visible; }
+
+.c64-files a.is-loading {
+  background: var(--lavender);
+  color: var(--screen);
+}
+
+.c64-files a.is-loading :is(.c64-file-slot, .c64-file-type, time) { color: inherit; }
+.c64-files a.is-loading::before { background: currentColor; }
 
 .c64-pagination {
   display: flex;
@@ -206,6 +257,6 @@
   .c64-case { padding: 1.25rem .875rem 0; }
   .c64-controls nav { column-gap: .85rem; }
   .c64-hero { grid-template-columns: 1fr; gap: 1.35rem; }
-  .c64-files a { grid-template-columns: 1fr auto; gap: .1rem .75rem; }
-  .c64-files time { grid-column: 1 / -1; }
+  .c64-files a { grid-template-columns: 2.5ch minmax(0, 1fr) 3ch; gap: .1rem .4rem; }
+  .c64-files time { grid-column: 2; }
 }
